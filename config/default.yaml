@@ -1,0 +1,47 @@
+# ACTGAN Tabular Synthesis - Default Configuration
+# See README.md for parameter descriptions.
+
+# --- Model Architecture ---
+embedding_dim: 128
+generator_dim: [256, 256]
+discriminator_dim: [256, 256]
+
+# --- Training ---
+epochs: 300
+batch_size: 500
+discriminator_steps: 1
+pac: 10
+
+# --- Optimizer ---
+generator_lr: 0.0002
+generator_decay: 0.000001
+discriminator_lr: 0.0002
+discriminator_decay: 0.000001
+
+# --- Data Handling ---
+binary_encoder_cutoff: 500
+binary_encoder_nan_handler: null
+cbn_sample_size: 250000
+log_frequency: true
+auto_transform_datetimes: false
+
+# --- Conditioning ---
+conditional_vector_type: "SINGLE_DISCRETE"
+conditional_select_mean_columns: null
+conditional_select_column_prob: null
+reconstruction_loss_coef: 1.0
+force_conditioning: false
+
+# --- Runtime ---
+cuda: true
+verbose: false
+
+# --- Rounding / Enforcement ---
+learn_rounding_scheme: true
+enforce_min_max_values: true
+
+# --- Sampling ---
+num_rows: 1000
+
+# --- Persistence ---
+model_path: "models/actgan_model.pkl"
